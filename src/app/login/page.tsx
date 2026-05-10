@@ -6,8 +6,8 @@ import Header from "@/components/Header/Header";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("author@example.com");
-  const [password, setPassword] = useState("Password1");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -42,8 +42,8 @@ export default function LoginPage() {
       <main className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gradient-to-br from-stone-50 to-blue-50 px-4 dark:from-gray-950 dark:to-gray-900">
         <div className="card-lg w-full max-w-md p-8">
           <div className="mb-8 space-y-2 text-center">
-            <h1 className="text-gray-900 dark:text-white">Welcome back</h1>
-            <p className="text-gray-600 dark:text-gray-400">Use the demo author account to test the rebuilt flow.</p>
+            <h1 className="text-gray-900 dark:text-white">Welcome Back</h1>
+            <p className="text-gray-600 dark:text-gray-400">Sign in to your account to continue writing.</p>
           </div>
 
           {error ? <div className="bg-error mb-4 rounded-lg p-3 text-error">{error}</div> : null}

@@ -41,11 +41,11 @@ export default function BlogPostPage() {
         ) : post ? (
           <article className="mx-auto max-w-3xl">
             <p className="mb-4 text-sm uppercase tracking-[0.3em] text-blue-600 dark:text-blue-300">
-              {post.category}
+              {post.category ?? "Article"}
             </p>
             <h1 className="mb-6 text-gray-900 dark:text-white">{post.title}</h1>
             <div className="mb-10 flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
-              <span>{post.author.name}</span>
+              <span>{post.authorName}</span>
               <span>{formatDate(post.createdAt)}</span>
               <span>{calculateReadingTime(post.content)} min read</span>
             </div>

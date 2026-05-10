@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/Header/Header";
 import RichTextEditor from "@/components/Editor/RichTextEditor";
@@ -13,6 +13,22 @@ export default function EditorPage() {
   const [status, setStatus] = useState<"draft" | "published">("draft");
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [authChecked, setAuthChecked] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (!data.success) {
+          router.replace("/login");
+        } else {
+          setAuthChecked(true);
+        }
+      })
+      .catch(() => router.replace("/login"));
+  }, [router]);
+
+  if (!authChecked) return null;
 
   const handleSubmit = async () => {
     setIsLoading(true);

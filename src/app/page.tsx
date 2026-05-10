@@ -36,10 +36,13 @@ export default function HomePage() {
         <section className="relative overflow-hidden bg-gradient-to-br from-stone-50 via-white to-sky-100 py-24 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950">
           <div className="container-main relative z-10">
             <div className="max-w-3xl space-y-8">
-              <p className="text-sm uppercase tracking-[0.35em] text-blue-600 dark:text-blue-300">Publishing Platform</p>
+              <p className="text-sm uppercase tracking-[0.35em] text-blue-600 dark:text-blue-300">Huzaifa's Blog</p>
               <h1 className="max-w-2xl text-gray-900 dark:text-white">
-                A  starting point for Huzaifa&apos;s blog project.
+                Ideas Worth Sharing, Stories Worth Reading.
               </h1>
+              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl">
+                Explore articles on technology, programming, and the web. Written with passion, published for you.
+              </p>
               
               <div className="flex flex-wrap gap-4">
                 

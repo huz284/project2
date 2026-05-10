@@ -30,8 +30,8 @@ export default function PostCard({ post, featured = false }: PostCardProps) {
           <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
             <span>{formatDate(post.createdAt)}</span>
             <span>{readingTime} min read</span>
-            <span>{post.likes.length} likes</span>
-            <span>{post.comments.length} comments</span>
+            <span>{post.likes?.length ?? 0} likes</span>
+            <span>{post.comments?.length ?? 0} comments</span>
           </div>
         </div>
       </article>

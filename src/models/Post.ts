@@ -6,7 +6,10 @@ export interface IPost extends Document {
   content: string;
   excerpt: string;
   authorName: string;
+  category: string;
   status: "draft" | "published";
+  likes: string[];
+  comments: string[];
 }
 
 const PostSchema = new Schema<IPost>(
@@ -16,7 +19,10 @@ const PostSchema = new Schema<IPost>(
     content: { type: String, required: true },
     excerpt: { type: String, required: true },
     authorName: { type: String, required: true },
+    category: { type: String, default: "Article" },
     status: { type: String, enum: ["draft", "published"], default: "draft" },
+    likes: { type: [String], default: [] },
+    comments: { type: [String], default: [] },
   },
   { timestamps: true }
 );
